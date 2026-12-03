@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>David Fernando Ávila Díaz — Datos · Matemáticas · Evidencia</title>
+<meta name="description" content="Página personal de David Fernando Ávila Díaz: quién soy, mis proyectos de datos medidos, GitHub, LinkedIn y CV.">
+<meta name="theme-color" content="#03040a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2303040a'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23dfe6ff'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%232f5bff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="panel.css">
+<link rel="preload" href="unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+
+<header class="barra" id="barra">
+  <a class="marca" href="#sistema" aria-label="Inicio">
+    <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="currentColor"/><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/></svg>
+    <span>dabtcavila</span>
+  </a>
+  <nav aria-label="Secciones">
+    <a href="#cinta">Cinta</a>
+    <a href="#orden">Orden</a>
+    <a href="#actividad">Actividad</a>
+    <a href="#tablero">Tablero</a>
+    <a href="#metodo">Método</a>
+  </nav>
+  <span class="reloj" aria-hidden="true">CDMX <b id="reloj">--:--:--</b></span>
+</header>
+
+<main>
+
+<section id="sistema" class="heroe" aria-label="Sistema">
+  <canvas id="lienzo" aria-hidden="true"></canvas>
+  <div class="velo" aria-hidden="true"></div>
+
+  <div class="marcador" id="marcador" hidden><i></i><span></span></div>
+
+  <div class="titular">
+    <h1>David Fernando<br>Ávila Díaz</h1>
+    <p class="triada">Datos<i></i>Matemáticas<i></i>Evidencia</p>
+    <p class="quien-soy">Ciencia de Datos · ITAM · Ciudad de México</p>
+    <p class="enlaces"><a href="https://github.com/DabtcAvila" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/david-avila-879075302/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="cv-david-avila.pdf" target="_blank" rel="noopener">CV · PDF ↗</a></p>
+    <div id="premio"></div>
+    <dl class="kpis" id="kpis" aria-label="Cifras principales"></dl>
+  </div>
+  <dl class="kpis abajo" id="kpis-abajo" aria-hidden="true"></dl>
+
+  <aside class="foco" id="foco" aria-live="off" hidden></aside>
+
+  <p class="motor" id="motor" aria-hidden="true"></p>
+</section>
+
+<section id="visitas" class="franja" aria-label="Visitantes por dominio, primeros lugares" hidden>
+  <div class="franja-in">
+    <a class="franja-cab" id="franja-cab" href="#trafico"></a>
+    <div class="franja-lista" id="franja-lista"></div>
+  </div>
+</section>
+
+<section id="medios" class="franja medios" aria-label="En medios" hidden>
+  <div class="franja-in">
+    <a class="franja-cab" id="medios-cab" target="_blank" rel="noopener"></a>
+    <div class="franja-lista" id="medios-lista"></div>
+  </div>
+</section>
+
+<section id="cinta" class="cinta" aria-label="Fotos">
+  <div class="tira" id="tira"></div>
+</section>
+
+<section id="orden" class="orden">
+  <p class="ceja">Orden de autoridad</p>
+  <h2 class="ley"><span>Matemática</span><b>&gt;</b><span>Norma</span><b>&gt;</b><span>Criterio</span></h2>
+  <ul class="principios" id="principios"></ul>
+</section>
+
+<section id="actividad" class="bloque">
+  <header class="bloque-cab">
+    <p class="ceja">Actividad</p>
+    <p class="nota" id="actividad-nota"></p>
+  </header>
+  <dl class="act-kpis" id="act-kpis"></dl>
+  <div class="lamina">
+    <h3><span>GitHub · contribuciones por día</span><a id="gh-enlace" href="https://github.com/DabtcAvila" rel="noopener">github.com/DabtcAvila ↗</a></h3>
+    <div class="desliza" id="calendario" role="img" aria-label="Contribuciones diarias en GitHub durante el último año"></div>
+    <p class="leyenda" aria-hidden="true">menos<i style="background:rgba(126,152,255,.10)"></i><i style="background:#1d2f8f"></i><i style="background:#2f5bff"></i><i style="background:#7fa0ff"></i><i style="background:#e6ecff"></i>más</p>
+  </div>
+  <div class="lamina">
+    <h3><span id="semanas-titulo">Commits por semana</span><span id="semanas-max"></span></h3>
+    <div class="desliza" id="grafica" role="img" aria-label="Commits por semana en los repositorios propios"></div>
+    <details class="tabla-alt"><summary>Ver como tabla</summary><div id="grafica-tabla"></div></details>
+  </div>
+</section>
+
+<section id="trafico" class="bloque" hidden>
+  <header class="bloque-cab">
+    <p class="ceja">Tráfico</p>
+    <p class="nota" id="trafico-nota"></p>
+  </header>
+  <dl class="act-kpis" id="trafico-kpis"></dl>
+  <div class="rejilla">
+    <div class="lamina"><h3><span>Requests por día</span><span id="t-rd"></span></h3><div class="desliza" id="g-rd" role="img" aria-label="Requests por día, últimos 30 días"></div></div>
+    <div class="lamina"><h3><span>Requests por mes</span><span id="t-rm"></span></h3><div class="desliza" id="g-rm" role="img" aria-label="Requests por mes"></div></div>
+  </div>
+  <div class="lamina rank-caja">
+    <h3><span>Visitantes únicos por dominio · 30 días</span><span>cada gráfica a su propia escala</span></h3>
+    <div class="rank" id="rank" role="table" aria-label="Visitantes únicos por dominio, de más a menos"></div>
+    <button class="rank-mas" id="rank-mas" type="button" hidden></button>
+  </div>
+  <details class="tabla-alt"><summary>Ver como tabla</summary><div id="trafico-tabla"></div></details>
+</section>
+
+<section id="tablero" class="bloque">
+  <header class="bloque-cab">
+    <p class="ceja">Tablero</p>
+    <p class="nota" id="tablero-nota"></p>
+  </header>
+  <div id="familias"></div>
+</section>
+
+<section id="trayectoria" class="bloque">
+  <header class="bloque-cab">
+    <p class="ceja">Trayectoria</p>
+  </header>
+  <ul class="hitos" id="hitos"></ul>
+</section>
+
+<section id="metodo" class="bloque metodo">
+  <header class="bloque-cab">
+    <p class="ceja">Método</p>
+    <p class="nota">Cada número se mide</p>
+  </header>
+  <ol class="pasos" id="pasos"></ol>
+  <p class="formula" id="formula"></p>
+  <p class="crudo"><a href="evidencia.json">evidencia.json</a><span id="medido"></span></p>
+</section>
+
+</main>
+
+<footer class="pie">
+  <span>David Fernando Ávila Díaz · Ciudad de México</span>
+  <span id="pie-enlaces"></span>
+</footer>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6bff" stop-opacity=".42"/><stop offset="1" stop-color="#3f6bff" stop-opacity="0"/></linearGradient></defs></svg>
+<div class="origen" id="origen" role="tooltip" hidden></div>
+
+<noscript><p class="sinjs">Este panel necesita JavaScript para medir en vivo. Los datos crudos están en <a href="evidencia.json">evidencia.json</a>.</p></noscript>
+<script type="module" src="panel.js"></script>
+</body>
+</html>
